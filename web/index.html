@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>week12 — BlueJ programs</title>
+<meta name="claude:search" content="A phone-friendly page that runs two small Java console exercises in the browser: a square root calculator and a shopping total adder. Type numbers into a terminal-style console to see the program output, and view the original Java source beneath each one.">
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1c1c1a; --mute:#6b6a65; --line:#dedcd4; --term:#14161a; --termink:#d7e0d2; --acc:#2f6f4f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#131412; --card:#1c1d1b; --ink:#ecebe6; --mute:#9a9992; --line:#2e302c; --term:#0b0c0e; --termink:#cfe0c8; --acc:#6fbf94; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:1.5rem; margin:0 0 2px; }
+  .sub { color:var(--mute); margin:0 0 20px; }
+  nav { display:flex; gap:8px; margin-bottom:16px; }
+  nav button { flex:1; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit; font-weight:600; }
+  nav button[aria-selected="true"] { background:var(--acc); border-color:var(--acc); color:#fff; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  section[hidden] { display:none; }
+  h2 { font-size:1.1rem; margin:0 0 4px; }
+  section > p { color:var(--mute); margin:0 0 12px; font-size:.95rem; }
+  .term { background:var(--term); color:var(--termink); border-radius:10px; padding:12px; height:260px; overflow-y:auto; font:14px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space:pre-wrap; word-break:break-word; }
+  .term .in { color:#f0c674; }
+  form { display:flex; gap:8px; margin-top:10px; }
+  input { flex:1; min-width:0; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font:16px ui-monospace, Menlo, Consolas, monospace; }
+  form button, .reset { padding:12px 16px; border:0; border-radius:10px; background:var(--acc); color:#fff; font:inherit; font-weight:600; }
+  .reset { background:none; color:var(--mute); border:1px solid var(--line); margin-top:10px; width:100%; }
+  details { margin-top:14px; }
+  summary { color:var(--mute); cursor:pointer; padding:6px 0; }
+  pre { margin:8px 0 0; background:var(--term); color:var(--termink); border-radius:10px; padding:12px; overflow-x:auto; font:12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>week12</h1>
+  <p class="sub">BlueJ work — run it here</p>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="ss1" aria-selected="true">ss1 · Square root</button>
+    <button role="tab" data-tab="ss2" aria-selected="false">ss2 · Total cost</button>
+  </nav>
+
+  <section id="ss1">
+    <h2>Square root</h2>
+    <p>Enter a whole number. Negative numbers are refused.</p>
+    <div class="term" id="ss1-out" aria-live="polite"></div>
+    <form data-prog="ss1">
+      <input id="ss1-in" inputmode="numeric" pattern="-?[0-9]*" autocomplete="off" aria-label="Number for ss1" placeholder="number">
+      <button>Enter</button>
+    </form>
+    <button class="reset" data-reset="ss1">Restart program</button>
+    <details><summary>Java source</summary><pre id="ss1-src"></pre></details>
+  </section>
+
+  <section id="ss2" hidden>
+    <h2>Total cost</h2>
+    <p>Enter item costs one at a time. Enter 0 to finish and see the total.</p>
+    <div class="term" id="ss2-out" aria-live="polite"></div>
+    <form data-prog="ss2">
+      <input id="ss2-in" inputmode="numeric" pattern="-?[0-9]*" autocomplete="off" aria-label="Cost for ss2" placeholder="cost">
+      <button>Enter</button>
+    </form>
+    <button class="reset" data-reset="ss2">Restart program</button>
+    <details><summary>Java source</summary><pre id="ss2-src"></pre></details>
+  </section>
+</main>
+
+<script>
+const SRC = {
+ss1: `import java.util.Scanner;
+import java.lang.Math;
+public class ss1{
+    public static void main(String[] args){
+        int Number;
+        System.out.println("what number do you want to get the square root of");
+        Scanner number = new Scanner(System.in);
+        Number = number.nextInt();
+        int loop = 10;
+
+        while (!(loop == 20)){
+            if(Number>=0) {
+                System.out.println("the square root of "+Number+" is "+Math.sqrt(Number));
+                System.out.println("what number do you want to get the square root of");
+                Number = number.nextInt();
+            }else{
+                System.out.println("you cant do that");
+                System.out.println("what number do you want to get the square root of");
+                Number = number.nextInt();
+            }
+    }
+    }
+}`,
+ss2: `import java.util.Scanner;
+public class ss2
+{
+    public static void main (String[]args){
+     int Cost;
+     int Itam=1;
+     Scanner cost = new Scanner(System.in);
+     System.out.println("Whats the cost of the first item ");
+     Cost = cost.nextInt();
+     int total = Cost;
+     while (!(Cost == 0)){
+         System.out.println("Cost of perchase "+Itam+" was "+Cost);
+         Itam ++;
+         System.out.println("whats the cost of item number "+Itam);
+         Cost = cost.nextInt();
+         total = total +Cost;
+
+     }
+     System.out.println("your total is "+total);
+    }
+}`};
+
+// state = the numbers typed into each program; output is replayed from them
+let state = { tab: 'ss1', ss1: [], ss2: [] };
+
+const javaDouble = x => Number.isInteger(x) ? x + '.0' : String(x);
+
+function run(prog, inputs) {
+  const lines = [], out = s => lines.push({ t: s }), echo = n => lines.push({ t: String(n), in: 1 });
+  let done = false;
+  if (prog === 'ss1') {
+    out('what number do you want to get the square root of');
+    for (const n of inputs) {
+      echo(n);
+      out(n >= 0 ? 'the square root of ' + n + ' is ' + javaDouble(Math.sqrt(n)) : 'you cant do that');
+      out('what number do you want to get the square root of');
+    }
+  } else {
+    out('Whats the cost of the first item ');
+    let item = 1, total = 0;
+    for (const n of inputs) {
+      echo(n);
+      total += n;
+      if (n === 0) { out('your total is ' + total); done = true; break; }
+      out('Cost of perchase ' + item + ' was ' + n);
+      item++;
+      out('whats the cost of item number ' + item);
+    }
+  }
+  return { lines, done };
+}
+
+function render() {
+  for (const p of ['ss1', 'ss2']) {
+    const { lines, done } = run(p, state[p]);
+    const box = document.getElementById(p + '-out');
+    box.textContent = '';
+    for (const l of lines) {
+      const d = document.createElement('div');
+      d.textContent = (l.in ? '> ' : '') + l.t;
+      if (l.in) d.className = 'in';
+      box.appendChild(d);
+    }
+    if (done) { const d = document.createElement('div'); d.textContent = '[program finished]'; box.appendChild(d); }
+    box.scrollTop = box.scrollHeight;
+    document.getElementById(p + '-in').disabled = done;
+    document.getElementById(p).hidden = state.tab !== p;
+    document.getElementById(p + '-src').textContent = SRC[p];
+  }
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; render(); });
+document.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => { state[b.dataset.reset] = []; render(); });
+document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const p = f.dataset.prog, inp = document.getElementById(p + '-in'), v = inp.value.trim();
+  if (!/^-?\d+$/.test(v)) { inp.value = ''; inp.focus(); return; }
+  state[p].push(parseInt(v, 10));
+  inp.value = '';
+  render();
+  inp.focus();
+}));
+
+function start(d) {
+  if (d && Array.isArray(d.ss1) && Array.isArray(d.ss2)) state = { tab: d.tab === 'ss2' ? 'ss2' : 'ss1', ss1: d.ss1, ss2: d.ss2 };
+  render();
+}
+window.claude?.hot?.snapshot(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
